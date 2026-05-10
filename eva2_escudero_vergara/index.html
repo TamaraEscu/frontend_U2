@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Municipalidad de Cholchol</title>
+
+  <!-- Bootstrap por CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Iconos de Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-municipal">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+          <img src="img/logo-municipalidad-cholchol.png" alt="Logo Municipalidad de Cholchol" class="logo-navbar">
+          <span>Municipalidad de Cholchol</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#informacion">Información</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#noticias">Noticias</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero d-flex align-items-center text-center">
+      <div class="container contenido-hero">
+        <img src="img/logo-municipalidad-cholchol.png" alt="Logo Municipalidad de Cholchol" class="logo-hero mb-3">
+        <p class="etiqueta-hero mb-3">Sitio municipal renovado</p>
+        <h1 class="display-5 fw-bold">Bienvenidos a la Municipalidad de Cholchol</h1>
+        <p class="lead">Un sitio más moderno, claro y accesible para la comunidad.</p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+          <button id="btnMensaje" class="btn btn-warning btn-lg">Ver mensaje municipal</button>
+          <button id="btnExplorar" class="btn btn-outline-light btn-lg">Explorar información</button>
+        </div>
+
+        <p id="mensajeMunicipal" class="mt-4 fw-bold mensaje-hero"></p>
+      </div>
+    </section>
+
+    <section class="franja-info py-3">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <p class="mb-0"><i class="bi bi-clock"></i> Horario de atención: <strong>08:30 a 14:00 horas</strong></p>
+        <p class="mb-0"><i class="bi bi-calendar-check"></i> Hoy: <strong id="fechaActual">Cargando...</strong></p>
+        <div class="d-flex gap-2">
+          <button id="btnAumentarTexto" class="btn btn-sm btn-light">A+</button>
+          <button id="btnDisminuirTexto" class="btn btn-sm btn-light">A-</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-5">
+      <div class="row g-4 text-center">
+        <article class="col-md-4">
+          <div class="dato-card">
+            <i class="bi bi-people-fill icono-dato"></i>
+            <h2><span class="contador" data-numero="100">0</span>+</h2>
+            <p>Jóvenes beneficiados con apoyo municipal</p>
+          </div>
+        </article>
+        <article class="col-md-4">
+          <div class="dato-card">
+            <i class="bi bi-file-earmark-text-fill icono-dato"></i>
+            <h2><span class="contador" data-numero="4">0</span></h2>
+            <p>Formularios y documentos destacados</p>
+          </div>
+        </article>
+        <article class="col-md-4">
+          <div class="dato-card">
+            <i class="bi bi-megaphone-fill icono-dato"></i>
+            <h2><span class="contador" data-numero="5">0</span></h2>
+            <p>Avisos importantes para la comunidad</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="informacion" class="container py-5 seccion-destacada">
+      <div class="text-center mb-4">
+        <p class="subtitulo-seccion">Avisos relevantes</p>
+        <h2>Información destacada</h2>
+        <p id="textoCarrusel" class="text-muted mb-0">Revisa las novedades municipales disponibles para la comunidad.</p>
+      </div>
+
+      <div id="carruselMunicipal" class="carousel slide carousel-fade carrusel-municipal" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carruselMunicipal" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Resultados Beca Municipal 2026"></button>
+          <button type="button" data-bs-target="#carruselMunicipal" data-bs-slide-to="1" aria-label="Nueva ubicación Unidad de Tránsito"></button>
+          <button type="button" data-bs-target="#carruselMunicipal" data-bs-slide-to="2" aria-label="Horario de atención"></button>
+          <button type="button" data-bs-target="#carruselMunicipal" data-bs-slide-to="3" aria-label="Permiso de circulación online"></button>
+          <button type="button" data-bs-target="#carruselMunicipal" data-bs-slide-to="4" aria-label="Encuesta web diversidades"></button>
+        </div>
+
+        <div class="carousel-inner rounded-4 shadow">
+          <div class="carousel-item active" data-bs-interval="4500" data-titulo="Resultados Beca Municipal 2026">
+            <img src="img/beca_municipal_2026.png" class="d-block w-100 imagen-carrusel" alt="Resultados Beca Municipal 2026">
+          </div>
+
+          <div class="carousel-item" data-bs-interval="4500" data-titulo="Nueva ubicación Unidad de Tránsito">
+            <img src="img/unidad_transito.jpg" class="d-block w-100 imagen-carrusel" alt="Nueva ubicación de la Unidad de Tránsito">
+          </div>
+
+          <div class="carousel-item" data-bs-interval="4500" data-titulo="Horario de atención municipal">
+            <img src="img/horario_atencion.png" class="d-block w-100 imagen-carrusel" alt="Horario de atención municipal de 08:30 a 14:00 horas">
+          </div>
+
+          <div class="carousel-item" data-bs-interval="4500" data-titulo="Permiso de circulación online">
+            <img src="img/permiso_circulacion_online.png" class="d-block w-100 imagen-carrusel" alt="Pago de permiso de circulación online">
+          </div>
+
+          <div class="carousel-item" data-bs-interval="4500" data-titulo="Encuesta web diversidades">
+            <img src="img/encuesta_diversidades.jpg" class="d-block w-100 imagen-carrusel" alt="Invitación a participar en encuesta web diversidades">
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselMunicipal" data-bs-slide="prev" aria-label="Imagen anterior">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselMunicipal" data-bs-slide="next" aria-label="Imagen siguiente">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        <button id="btnPausarCarrusel" class="btn btn-outline-primary btn-sm">Pausar carrusel</button>
+        <span id="indicadorCarrusel" class="badge text-bg-primary ms-2">Imagen 1 de 5</span>
+      </div>
+    </section>
+
+    <section id="servicios" class="container py-5">
+      <div class="text-center mb-4">
+        <p class="subtitulo-seccion">Accesos rápidos</p>
+        <h2>Servicios Municipales</h2>
+        <p class="text-muted">Selecciona un servicio para ver más información.</p>
+      </div>
+
+      <div class="row g-4">
+        <article class="col-md-4">
+          <div class="card h-100 servicio-card" data-servicio="trámites">
+            <div class="card-body text-center">
+              <i class="bi bi-laptop icono-servicio"></i>
+              <h3 class="h5">Trámites Online</h3>
+              <p>Acceso a solicitudes, certificados y servicios municipales.</p>
+              <button class="btn btn-outline-primary btn-servicio" data-detalle="Puedes revisar información sobre permisos, certificados y solicitudes municipales.">Ver más</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-4">
+          <div class="card h-100 servicio-card" data-servicio="noticias">
+            <div class="card-body text-center">
+              <i class="bi bi-newspaper icono-servicio"></i>
+              <h3 class="h5">Noticias Comunales</h3>
+              <p>Información actualizada sobre actividades y proyectos.</p>
+              <button class="btn btn-outline-primary btn-servicio" data-detalle="Aquí se muestran avisos, beneficios y novedades relevantes para la comunidad.">Ver más</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-4">
+          <div class="card h-100 servicio-card" data-servicio="contacto">
+            <div class="card-body text-center">
+              <i class="bi bi-chat-dots icono-servicio"></i>
+              <h3 class="h5">Atención Ciudadana</h3>
+              <p>Canales de contacto para vecinos y vecinas de la comuna.</p>
+              <button class="btn btn-outline-primary btn-servicio" data-detalle="Este espacio ayuda a orientar consultas y derivar mensajes a la municipalidad.">Ver más</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="detalleServicio" class="alert alert-info mt-4 text-center" role="alert">
+        Haz clic en un servicio para ver su descripción.
+      </div>
+    </section>
+
+    <section id="noticias" class="bg-light py-5 seccion-noticias">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="subtitulo-seccion">Comunidad</p>
+          <h2>Noticias Destacadas</h2>
+        </div>
+
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-7">
+            <input type="text" id="buscadorNoticias" class="form-control buscador" placeholder="Buscar noticia por palabra clave...">
+          </div>
+        </div>
+
+        <div id="listaNoticias" class="row g-4">
+          <article class="col-md-6 noticia-item" data-texto="operativo municipal servicios comunidad">
+            <div class="card noticia h-100">
+              <div class="card-body">
+                <span class="badge text-bg-primary mb-2">Servicio</span>
+                <h3 class="h5">Operativo municipal</h3>
+                <p>La municipalidad informa sobre nuevos servicios para la comunidad.</p>
+                <button class="btn btn-sm btn-outline-primary btn-me-interesa">Me interesa</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-6 noticia-item" data-texto="actividades comunitarias talleres vecinos cholchol">
+            <div class="card noticia h-100">
+              <div class="card-body">
+                <span class="badge text-bg-warning mb-2">Actividad</span>
+                <h3 class="h5">Actividades comunitarias</h3>
+                <p>Se anuncian talleres y actividades para vecinos de Cholchol.</p>
+                <button class="btn btn-sm btn-outline-primary btn-me-interesa">Me interesa</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p id="contadorInteres" class="text-center mt-3 fw-bold">0 personas marcaron interés.</p>
+
+        <div class="text-center mt-4">
+          <button id="btnAgregarNoticia" class="btn btn-primary">Agregar noticia</button>
+          <button id="btnEliminarNoticia" class="btn btn-danger">Eliminar última noticia</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="container py-5">
+      <div class="text-center mb-4">
+        <p class="subtitulo-seccion">Comunícate con nosotros</p>
+        <h2>Formulario de Contacto</h2>
+      </div>
+
+      <form id="formContacto" class="mx-auto formulario-contacto" novalidate>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" id="nombre" class="form-control" placeholder="Escribe tu nombre">
+          <small id="errorNombre" class="text-danger"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo electrónico</label>
+          <input type="email" id="correo" class="form-control" placeholder="ejemplo@correo.com">
+          <small id="errorCorreo" class="text-danger"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea id="mensaje" class="form-control" rows="4" placeholder="Escribe tu mensaje"></textarea>
+          <small id="errorMensaje" class="text-danger"></small>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Enviar mensaje</button>
+        <p id="resultadoFormulario" class="mt-3 fw-bold"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer-municipal text-white text-center py-4">
+    <div class="container">
+      <img src="img/logo-municipalidad-cholchol.png" alt="Logo Municipalidad de Cholchol" class="logo-footer mb-2">
+      <p class="mb-2 fw-bold">Municipalidad de Cholchol</p>
+      <p class="small mb-3">Sitio rediseñado con HTML, CSS, JavaScript y Bootstrap.</p>
+      <button id="btnModoOscuro" class="btn btn-light btn-sm">Activar modo oscuro</button>
+    </div>
+  </footer>
+
+  <button id="btnSubir" class="btn btn-warning btn-subir" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript propio -->
+  <script src="script.js"></script>
+</body>
+</html>
